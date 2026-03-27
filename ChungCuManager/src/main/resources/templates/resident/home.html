@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Căn Hộ Của Tôi')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <h4 class="fw-bold mb-4"><i class="bi bi-house text-primary"></i> Căn Hộ Của Tôi</h4>
+
+    <div th:if="${canHo == null}" class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle-fill"></i> Tài khoản chưa được gán căn hộ. Vui lòng liên hệ ban quản lý.
+    </div>
+
+    <div th:if="${canHo != null}" class="row g-4">
+        <div class="col-md-5">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white fw-bold"><i class="bi bi-info-circle"></i> Thông Tin Căn Hộ</div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tr><td class="fw-semibold text-muted" style="width:40%">Mã căn hộ</td><td class="fw-bold fs-5" th:text="${canHo.maCanHo}"></td></tr>
+                        <tr><td class="fw-semibold text-muted">Tầng</td><td th:text="${canHo.tang}"></td></tr>
+                        <tr><td class="fw-semibold text-muted">Diện tích</td><td th:text="${canHo.dienTich + ' m²'}"></td></tr>
+                        <tr><td class="fw-semibold text-muted">Trạng thái</td><td><span class="badge bg-success" th:text="${canHo.trangThai}"></span></td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="row g-3">
+                <div class="col-6">
+                    <a th:href="@{/resident/hoadon}" class="card text-white bg-warning text-decoration-none h-100">
+                        <div class="card-body text-center py-4">
+                            <i class="bi bi-receipt fs-1"></i>
+                            <p class="mt-2 mb-0 fw-bold">Hóa Đơn</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a th:href="@{/resident/phananh}" class="card text-white bg-danger text-decoration-none h-100">
+                        <div class="card-body text-center py-4">
+                            <i class="bi bi-chat-square-dots fs-1"></i>
+                            <p class="mt-2 mb-0 fw-bold">Phản Ánh</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a th:href="@{/resident/thongbao}" class="card text-white bg-info text-decoration-none h-100">
+                        <div class="card-body text-center py-4">
+                            <i class="bi bi-bell fs-1"></i>
+                            <p class="mt-2 mb-0 fw-bold">Thông Báo</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

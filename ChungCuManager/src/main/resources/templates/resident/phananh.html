@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Phản Ánh')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <h4 class="fw-bold mb-4"><i class="bi bi-chat-square-dots text-primary"></i> Phản Ánh / Sự Cố</h4>
+
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+        <span th:text="${error}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Form gửi phản ánh -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white fw-bold"><i class="bi bi-send"></i> Gửi Phản Ánh Mới</div>
+        <div class="card-body">
+            <form th:action="@{/resident/phananh/gui}" th:object="${phanAnh}"
+                  method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Nội Dung <span class="text-danger">*</span></label>
+                    <textarea th:field="*{noiDung}" class="form-control" rows="4"
+                              placeholder="Mô tả sự cố hoặc phản ánh..."
+                              th:classappend="${#fields.hasErrors('noiDung')} ? 'is-invalid'"></textarea>
+                    <div class="invalid-feedback" th:errors="*{noiDung}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Hình Ảnh (tùy chọn)</label>
+                    <input type="file" name="file" class="form-control" accept="image/*">
+                    <div class="form-text">Tối đa 5MB. Định dạng: JPG, PNG, GIF</div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send"></i> Gửi Phản Ánh
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lịch sử phản ánh -->
+    <h5 class="fw-bold">Lịch Sử Phản Ánh</h5>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Nội Dung</th><th>Hình Ảnh</th><th>Ngày Gửi</th><th>Trạng Thái</th></tr></thead>
+                <tbody>
+                    <tr th:each="pa, s : ${phanAnhList}">
+                        <td th:text="${s.count}"></td>
+                        <td th:text="${pa.noiDung}"></td>
+                        <td>
+                            <img th:if="${pa.hinhAnh != null}" th:src="${pa.hinhAnh}" width="60" height="45"
+                                 style="object-fit:cover;border-radius:4px;" alt="ảnh">
+                            <span th:if="${pa.hinhAnh == null}" class="text-muted">—</span>
+                        </td>
+                        <td th:text="${pa.ngayGui != null ? #temporals.format(pa.ngayGui, 'dd/MM/yyyy') : '—'}"></td>
+                        <td>
+                            <span th:class="${pa.trangThaiXuLy == 'Đã xử lý'} ? 'badge bg-success' :
+                                           (${pa.trangThaiXuLy == 'Đang xử lý'} ? 'badge bg-warning text-dark' : 'badge bg-danger')"
+                                  th:text="${pa.trangThaiXuLy}"></span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(phanAnhList)}"><td colspan="5" class="text-center text-muted py-4">Chưa có phản ánh nào</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

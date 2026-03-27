@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cư Dân')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container-fluid mt-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold"><i class="bi bi-people text-primary"></i> Danh Sách Cư Dân</h4>
+        <a th:href="@{/admin/cudan/create}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm Mới</a>
+    </div>
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Họ Tên</th><th>CCCD</th><th>SĐT</th><th>Email</th><th>Căn Hộ</th><th>Thao Tác</th></tr></thead>
+                <tbody>
+                    <tr th:each="cd, s : ${cuDanList}">
+                        <td th:text="${s.count}"></td>
+                        <td class="fw-semibold" th:text="${cd.hoTen}"></td>
+                        <td th:text="${cd.cccd}"></td>
+                        <td th:text="${cd.sdt}"></td>
+                        <td th:text="${cd.email}"></td>
+                        <td><span th:text="${cd.canHo != null ? cd.canHo.maCanHo : '—'}" class="badge bg-info text-dark"></span></td>
+                        <td>
+                            <a th:href="@{/admin/cudan/edit/{id}(id=${cd.id})}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                            <a th:href="@{/admin/cudan/delete/{id}(id=${cd.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa cư dân này?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(cuDanList)}"><td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

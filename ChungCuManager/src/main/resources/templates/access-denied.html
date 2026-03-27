@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Không Có Quyền')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-5 text-center">
+    <i class="bi bi-shield-x text-danger" style="font-size:5rem;"></i>
+    <h2 class="mt-3">Không Có Quyền Truy Cập</h2>
+    <p class="text-muted">Bạn không có quyền truy cập trang này.</p>
+    <a th:href="@{/}" class="btn btn-primary"><i class="bi bi-house"></i> Về Trang Chủ</a>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

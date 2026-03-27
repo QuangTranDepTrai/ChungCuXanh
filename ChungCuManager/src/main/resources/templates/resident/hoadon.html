@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Hóa Đơn')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <h4 class="fw-bold mb-1"><i class="bi bi-receipt text-primary"></i> Hóa Đơn Phí Dịch Vụ</h4>
+    <p class="text-muted mb-4" th:if="${canHo != null}">Căn hộ: <strong th:text="${canHo.maCanHo}"></strong></p>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Tháng/Năm</th><th>Số Tiền</th><th>Ngày Tạo</th><th>Trạng Thái</th></tr></thead>
+                <tbody>
+                    <tr th:each="hd, s : ${hoaDonList}">
+                        <td th:text="${s.count}"></td>
+                        <td th:text="${hd.thang + '/' + hd.nam}"></td>
+                        <td th:text="${#numbers.formatDecimal(hd.soTien, 0, 'COMMA', 0, 'POINT') + ' đ'}"></td>
+                        <td th:text="${hd.ngayTao != null ? #temporals.format(hd.ngayTao, 'dd/MM/yyyy') : '—'}"></td>
+                        <td>
+                            <span th:if="${hd.trangThaiThanhToan == 'DA_DONG'}" class="badge bg-success">Đã Đóng</span>
+                            <span th:if="${hd.trangThaiThanhToan == 'CHUA_DONG'}" class="badge bg-danger">Chưa Đóng</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(hoaDonList)}"><td colspan="5" class="text-center text-muted py-4">Chưa có hóa đơn nào</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

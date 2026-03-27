@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Thông Báo')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container-fluid mt-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold"><i class="bi bi-bell text-primary"></i> Danh Sách Thông Báo</h4>
+        <a th:href="@{/admin/thongbao/create}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm Mới</a>
+    </div>
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Tiêu Đề</th><th>Ngày Đăng</th><th>Người Đăng</th><th>Thao Tác</th></tr></thead>
+                <tbody>
+                    <tr th:each="tb, s : ${thongBaoList}">
+                        <td th:text="${s.count}"></td>
+                        <td class="fw-semibold" th:text="${tb.tieuDe}"></td>
+                        <td th:text="${tb.ngayDang != null ? #temporals.format(tb.ngayDang, 'dd/MM/yyyy') : '—'}"></td>
+                        <td th:text="${tb.nguoiDang}"></td>
+                        <td>
+                            <a th:href="@{/admin/thongbao/edit/{id}(id=${tb.id})}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                            <a th:href="@{/admin/thongbao/delete/{id}(id=${tb.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa thông báo này?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(thongBaoList)}"><td colspan="5" class="text-center text-muted py-4">Chưa có dữ liệu</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

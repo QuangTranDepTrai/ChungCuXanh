@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Hóa Đơn')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container-fluid mt-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold"><i class="bi bi-receipt text-primary"></i> Danh Sách Hóa Đơn</h4>
+        <a th:href="@{/admin/hoadon/create}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm Mới</a>
+    </div>
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>#</th><th>Căn Hộ</th><th>Tháng/Năm</th><th>Số Tiền</th><th>Ngày Tạo</th><th>Trạng Thái</th><th>Thao Tác</th></tr></thead>
+                <tbody>
+                    <tr th:each="hd, s : ${hoaDonList}">
+                        <td th:text="${s.count}"></td>
+                        <td class="fw-semibold" th:text="${hd.canHo.maCanHo}"></td>
+                        <td th:text="${hd.thang + '/' + hd.nam}"></td>
+                        <td th:text="${#numbers.formatDecimal(hd.soTien, 0, 'COMMA', 0, 'POINT') + ' đ'}"></td>
+                        <td th:text="${hd.ngayTao != null ? #temporals.format(hd.ngayTao, 'dd/MM/yyyy') : '—'}"></td>
+                        <td>
+                            <span th:if="${hd.trangThaiThanhToan == 'DA_DONG'}" class="badge bg-success">Đã Đóng</span>
+                            <span th:if="${hd.trangThaiThanhToan == 'CHUA_DONG'}" class="badge bg-danger">Chưa Đóng</span>
+                        </td>
+                        <td>
+                            <a th:if="${hd.trangThaiThanhToan == 'CHUA_DONG'}"
+                               th:href="@{/admin/hoadon/capnhat/{id}(id=${hd.id}, trangThai='DA_DONG')}"
+                               class="btn btn-sm btn-outline-success" title="Đánh dấu đã đóng">
+                                <i class="bi bi-check-circle"></i>
+                            </a>
+                            <a th:href="@{/admin/hoadon/edit/{id}(id=${hd.id})}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                            <a th:href="@{/admin/hoadon/delete/{id}(id=${hd.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Xóa hóa đơn này?')"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(hoaDonList)}"><td colspan="7" class="text-center text-muted py-4">Chưa có dữ liệu</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

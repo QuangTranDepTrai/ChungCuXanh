@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sửa Cư Dân')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning fw-bold"><i class="bi bi-pencil"></i> Sửa Cư Dân</div>
+                <div class="card-body">
+                    <form th:action="@{/admin/cudan/edit/{id}(id=${cuDan.id})}" th:object="${cuDan}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Họ Tên <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{hoTen}" class="form-control" th:classappend="${#fields.hasErrors('hoTen')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{hoTen}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">CCCD <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{cccd}" class="form-control" th:classappend="${#fields.hasErrors('cccd')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{cccd}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số Điện Thoại</label>
+                            <input type="text" th:field="*{sdt}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Căn Hộ</label>
+                            <select th:field="*{canHo}" class="form-select">
+                                <option value="">-- Chọn căn hộ --</option>
+                                <option th:each="ch : ${canHoList}" th:value="${ch.id}"
+                                        th:text="${ch.maCanHo + ' - Tầng ' + ch.tang}"
+                                        th:selected="${cuDan.canHo != null && cuDan.canHo.id == ch.id}"></option>
+                            </select>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Cập Nhật</button>
+                            <a th:href="@{/admin/cudan}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Quay Lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

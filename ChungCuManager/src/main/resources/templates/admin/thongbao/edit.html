@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sửa Thông Báo')}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header bg-warning fw-bold"><i class="bi bi-pencil"></i> Sửa Thông Báo</div>
+                <div class="card-body">
+                    <form th:action="@{/admin/thongbao/edit/{id}(id=${thongBao.id})}" th:object="${thongBao}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Tiêu Đề <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{tieuDe}" class="form-control" th:classappend="${#fields.hasErrors('tieuDe')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{tieuDe}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nội Dung <span class="text-danger">*</span></label>
+                            <textarea th:field="*{noiDung}" class="form-control" rows="5" th:classappend="${#fields.hasErrors('noiDung')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{noiDung}"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ngày Đăng</label>
+                            <input type="date" th:field="*{ngayDang}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Người Đăng <span class="text-danger">*</span></label>
+                            <input type="text" th:field="*{nguoiDang}" class="form-control" th:classappend="${#fields.hasErrors('nguoiDang')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{nguoiDang}"></div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning"><i class="bi bi-save"></i> Cập Nhật</button>
+                            <a th:href="@{/admin/thongbao}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Quay Lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
